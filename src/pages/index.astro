@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 5);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<h1>Explain it like I'm five.</h1>
+				<p>
+					One hard idea per post, taken apart in plain words. No jargon unless I define it
+					first.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="section-title">Latest</h2>
+				<ul class="feed">
+					{
+						posts.map((post) => (
+							<li>
+								<a href={`/blog/${post.id}/`}>
+									<h3>{post.data.title}</h3>
+									<p class="excerpt">{post.data.description}</p>
+									<p class="meta">
+										<FormattedDate date={post.data.pubDate} />
+									</p>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+				<a class="more" href="/blog">All posts →</a>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.intro {
+		padding: 2rem 0 3.5rem;
+		border-bottom: 1px solid var(--rule);
+		margin-bottom: 2.5rem;
+	}
+
+	.intro h1 {
+		font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.25rem);
+		letter-spacing: -0.03em;
+		margin-bottom: 1rem;
+	}
+
+	.intro p {
+		font-family: var(--font-serif);
+		font-size: 1.25rem;
+		line-height: 1.5;
+		color: var(--ink-muted);
+		margin: 0;
+		max-width: 30em;
+	}
+
+	.section-title {
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--ink-faint);
+		margin-bottom: 1rem;
+	}
+
+	.feed {
+		list-style: none;
+		margin: 0 0 2rem;
+		padding: 0;
+	}
+
+	.feed li + li {
+		border-top: 1px solid var(--rule);
+	}
+
+	.feed a {
+		display: block;
+		padding: 1.5rem 0;
+		text-decoration: none;
+	}
+
+	.feed h3 {
+		font-size: 1.3rem;
+		margin: 0 0 0.3rem;
+	}
+
+	.feed a:hover h3 {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.excerpt {
+		font-family: var(--font-serif);
+		font-size: 1.05rem;
+		line-height: 1.5;
+		color: var(--ink-muted);
+		margin: 0 0 0.5rem;
+	}
+
+	.meta {
+		margin: 0;
+		font-family: var(--font-ui);
+		font-size: 0.85rem;
+		color: var(--ink-faint);
+	}
+
+	.more {
+		font-family: var(--font-ui);
+		font-size: 0.95rem;
+		color: var(--ink-muted);
+		text-decoration: none;
+	}
+
+	.more:hover {
+		color: var(--ink-strong);
+	}
+</style>

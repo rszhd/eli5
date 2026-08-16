@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { readingTime } from '../../utils/reading-time';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Posts — ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1 class="page-title">Posts</h1>
+			<ul class="feed">
+				{
+					posts.map((post) => (
+						<li>
+							<a href={`/blog/${post.id}/`}>
+								<h2>{post.data.title}</h2>
+								<p class="excerpt">{post.data.description}</p>
+								<p class="meta">
+									<FormattedDate date={post.data.pubDate} />
+									<span class="dot">·</span>
+									<span>{readingTime(post.body ?? '')} min read</span>
+								</p>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page-title {
+		font-size: 2rem;
+		margin-bottom: 2.5rem;
+	}
+
+	.feed {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.feed li + li {
+		border-top: 1px solid var(--rule);
+	}
+
+	.feed a {
+		display: block;
+		padding: 1.75rem 0;
+		text-decoration: none;
+	}
+
+	.feed h2 {
+		font-size: 1.4rem;
+		margin: 0 0 0.35rem;
+	}
+
+	.feed a:hover h2 {
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+
+	.excerpt {
+		font-family: var(--font-serif);
+		font-size: 1.05rem;
+		line-height: 1.5;
+		color: var(--ink-muted);
+		margin: 0 0 0.6rem;
+	}
+
+	.meta {
+		display: flex;
+		gap: 0.4rem;
+		margin: 0;
+		font-family: var(--font-ui);
+		font-size: 0.85rem;
+		color: var(--ink-faint);
+	}
+</style>

@@ -1,0 +1,53 @@
+---
+import { SITE_TITLE } from '../consts';
+import HeaderLink from './HeaderLink.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header>
+	<nav>
+		<a class="brand" href="/">{SITE_TITLE}</a>
+		<div class="links">
+			<HeaderLink href="/blog">Posts</HeaderLink>
+			<HeaderLink href="/about">About</HeaderLink>
+			<ThemeToggle />
+		</div>
+	</nav>
+</header>
+
+<style>
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		background: color-mix(in srgb, var(--paper) 88%, transparent);
+		backdrop-filter: blur(12px);
+		border-bottom: 1px solid var(--rule);
+	}
+
+	nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		width: var(--measure-wide);
+		max-width: calc(100% - 2 * var(--gutter));
+		margin: 0 auto;
+		height: 58px;
+	}
+
+	.brand {
+		font-family: var(--font-ui);
+		font-size: 1.1rem;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		color: var(--ink-strong);
+		text-decoration: none;
+	}
+
+	.links {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+</style>
