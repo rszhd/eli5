@@ -94,6 +94,10 @@ main {
 	padding: 3rem 0 5rem;
 }
 
+/*
+  Libre Franklin is already narrow, so it needs far less negative tracking
+  than a neo-grotesque does. Tightening it further makes it cramped.
+ */
 h1,
 h2,
 h3,
@@ -103,7 +107,7 @@ h6 {
 	font-family: var(--font-ui);
 	color: var(--ink-strong);
 	font-weight: 700;
-	letter-spacing: -0.02em;
+	letter-spacing: -0.011em;
 	line-height: 1.22;
 	margin: 0 0 0.5rem 0;
 }

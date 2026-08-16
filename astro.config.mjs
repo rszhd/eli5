@@ -30,13 +30,14 @@ export default defineConfig({
 			display: 'swap',
 		},
 		{
-			// Headings and interface chrome.
+			// Headings and interface chrome. A Franklin Gothic revival, so
+			// headlines read as editorial rather than as interface labels.
 			provider: fontProviders.google(),
-			name: 'Inter',
+			name: 'Libre Franklin',
 			cssVariable: '--font-sans',
-			weights: [400, 500, 600, 700],
+			weights: [400, 500, 600, 700, 800],
 			subsets: ['latin'],
-			fallbacks: ['system-ui', 'sans-serif'],
+			fallbacks: ['Helvetica Neue', 'system-ui', 'sans-serif'],
 			display: 'swap',
 		},
 		{
